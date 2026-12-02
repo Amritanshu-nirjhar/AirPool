@@ -126,7 +126,7 @@ export default function Booking() {
               <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-flare" />AIRPOOL · ARRIVALS T3</span>
               <span className="flex items-center gap-3">
                 <span className="hidden sm:inline">STEP {STEP_OF[screen] + 1}/4</span>
-                <button onClick={() => setMapOpen(!showMap)} aria-expanded={showMap} aria-controls="book-map" className="rounded border border-text/15 px-2.5 py-1 text-text hover:bg-text/5">{showMap ? "HIDE MAP" : "SHOW MAP"}</button>
+                <button onClick={() => setMapOpen(!showMap)} aria-expanded={showMap} aria-controls={showMap ? "book-map" : undefined} className="rounded border border-text/15 px-2.5 py-1 text-text hover:bg-text/5">{showMap ? "HIDE MAP" : "SHOW MAP"}</button>
                 <button onClick={() => setHelp(true)} className="rounded border border-text/15 px-2.5 py-1 text-text hover:bg-text/5">HELP</button>
               </span>
             </div>
@@ -219,7 +219,7 @@ export default function Booking() {
                           {result.ranked.length} {result.ranked.length === 1 ? "group fits" : "groups fit"} your trip. The best one leaves at <span className="mono text-base">{fmtTime(OPEN_GROUPS.find((g) => g.id === result.ranked[0].groupId)!.departure)}</span> for <span className="mono text-base text-flare">{inr(result.ranked[0].share)}</span>.
                         </p>
                       )}
-                      <p className="mono mt-2 text-[11px] text-muted">{fmtTime(form.start)}–{fmtTime(form.end)} · {form.bags} BAG · WAIT ≤{form.maxWait} · DETOUR ≤{form.maxDetour}</p>
+                      <p className="mono mt-2 text-[11px] text-muted">{fmtTime(form.start)}–{fmtTime(form.end)} · {form.bags} {form.bags === 1 ? "BAG" : "BAGS"} · WAIT ≤{form.maxWait} · DETOUR ≤{form.maxDetour}</p>
 
                       <div className="mood-night mt-6 overflow-hidden rounded-xl bg-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                         <div className="mono grid grid-cols-[3.2rem_3.6rem_2.4rem_3.6rem_1fr] gap-2 border-b border-text/10 px-3 py-2 text-[10px] text-muted">
