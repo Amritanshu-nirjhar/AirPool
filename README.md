@@ -37,7 +37,7 @@ npm run osm        # re-fetch OSM airport/roads/buildings for the 3D world into 
 - `NEXT_PUBLIC_MAP_STYLE_URL` — optional MapLibre style URL (e.g. MapTiler/Mapbox-compatible style with your key). Defaults to OpenFreeMap (no key).
 - `OSRM_URL` — optional routing server for `npm run routes`.
 
-No backend, payments, dispatch, or flight sync. The LLM layer is not wired: match reasons are templated from computed numbers.
+The only backend is the waitlist (API, SQLite, `/admin`). No payments, dispatch, or flight sync. The LLM layer is not wired: match reasons are templated from computed numbers.
 
 ## MVP scope
 v1 is one corridor (DEL T3 arrivals → Gurugram), shared cabs of 2–4 via a partner fleet, constraint-based matching, upfront fare split, and consent/safety basics. Deliberately out of v1: solo rides, live dispatch tracking, flight-status sync, in-app payments, other corridors, rides to the airport.
