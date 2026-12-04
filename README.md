@@ -34,10 +34,6 @@ npm run osm        # re-fetch OSM airport/roads/buildings for the 3D world into 
 | `components/Engine.tsx` | Radar-scope visual of the matching engine, computed live. |
 | `components/Booking.tsx` | 4-screen booking flow (request → departures board → group → ride pass/status). |
 
-## Config
-- `NEXT_PUBLIC_MAP_STYLE_URL` — optional MapLibre style URL (e.g. MapTiler/Mapbox-compatible style with your key). Defaults to OpenFreeMap (no key).
-- `OSRM_URL` — optional routing server for `npm run routes`.
-
 The only backend is the waitlist (API, SQLite, `/admin`). No payments, dispatch, or flight sync. The LLM layer is not wired: match reasons are templated from computed numbers.
 
 ## MVP scope
@@ -49,5 +45,7 @@ Copy `.env.example` to `.env.local`. Everything is optional; unset features swit
 - `RESEND_API_KEY` + `EMAIL_FROM`: waitlist confirmation emails.
 - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`: cookieless analytics (section views, waitlist signups, demo bookings).
 - `NEXT_PUBLIC_SITE_URL`: canonical URL for link previews and email links.
+- `NEXT_PUBLIC_MAP_STYLE_URL`: optional MapLibre style URL (e.g. MapTiler/Mapbox-compatible style with your key). Defaults to OpenFreeMap (no key).
+- `OSRM_URL`: optional routing server for `npm run routes`.
 
 SQLite needs a server with a persistent disk (a VPS, Railway, Render, Fly). For Vercel/serverless, move `lib/waitlist-store.ts` to Postgres (Supabase/Neon): it's the only file that touches storage.
