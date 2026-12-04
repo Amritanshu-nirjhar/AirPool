@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit -p .",
+    "e2e": "node scripts/e2e.mjs && node scripts/e2e.mjs 390 844",
     "test": "node lib/matching.test.ts && node lib/waitlist.test.ts && node --no-warnings lib/waitlist-store.test.ts",
     "routes": "node scripts/fetch-routes.mjs",
     "osm": "node scripts/fetch-osm.mjs",
