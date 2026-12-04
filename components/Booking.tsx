@@ -184,7 +184,7 @@ export default function Booking() {
 
                       <div className={mStep === 3 ? "" : "max-md:hidden"}>
                       <Block label={t("flight")} value={form.flight || "—"}>
-                        <input value={form.flight} onChange={(e) => setForm({ ...form, flight: e.target.value.toUpperCase() })} placeholder="6E 2134" aria-label="Flight number (optional)" aria-invalid={!!flightErr} autoComplete="off" className="mono w-full border-b border-text/15 bg-transparent py-2 text-xl tracking-wider outline-none placeholder:text-text/20 focus:border-flare" />
+                        <input value={form.flight} onChange={(e) => setForm({ ...form, flight: e.target.value.toUpperCase() })} placeholder="6E 2134" spellCheck={false} autoCapitalize="characters" enterKeyHint="search" aria-label="Flight number (optional)" aria-invalid={!!flightErr} autoComplete="off" className="mono w-full border-b border-text/15 bg-transparent py-2 text-xl tracking-wider outline-none placeholder:text-text/20 focus:border-flare" />
                         {flightErr ? <p className="mt-1.5 text-xs text-bad" role="alert">{flightErr}</p> : <p className="mt-1.5 text-[11px] text-muted">Not synced in the demo.</p>}
                       </Block>
 
