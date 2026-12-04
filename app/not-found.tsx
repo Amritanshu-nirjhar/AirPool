@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mark } from "@/components/Nav";
 
-export const metadata = { title: "Gate not found · AirPool" };
+export const metadata = { title: "Gate not found · AirPool", robots: { index: false } };
 
 export default function NotFound() {
   return (
