@@ -6,8 +6,9 @@ Demo corridor: Delhi Airport T3 → Cyber City, Gurugram.
 ```bash
 npm install        # also copies the MapLibre worker into public/
 npm run dev        # http://localhost:3000
+npm run typecheck  # TypeScript, no emit
 npm test           # matching engine, waitlist validation and waitlist store self-checks (node, no framework)
-node scripts/e2e.mjs [390 844]   # booking-demo end-to-end in real Chrome (dev server running)
+npm run e2e        # booking-demo end-to-end in real Chrome, desktop + phone (dev server on :3100)
 npm run build
 npm run routes     # re-fetch real road geometry from OSRM into data/routes.json
 npm run osm        # re-fetch OSM airport/roads/buildings for the 3D world into data/osm-corridor.json
