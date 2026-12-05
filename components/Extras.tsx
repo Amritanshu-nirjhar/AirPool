@@ -1,6 +1,7 @@
 "use client";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AREAS, ARRIVAL, FREQUENCY, type Area, type Signup } from "@/lib/waitlist";
 import { useReduced } from "./ui";
 import { track } from "@/lib/track";
@@ -377,7 +378,7 @@ export function Waitlist() {
       </div>
       <button type="submit" disabled={state.kind === "busy"} className="btn btn-primary mt-3 w-full">{state.kind === "busy" ? "Joining…" : <>Get early access <span aria-hidden>→</span></>}</button>
       <p id="wl-msg" className={`mt-2 min-h-5 text-sm ${state.kind === "error" ? "text-bad" : "text-muted"}`} role={state.kind === "error" ? "alert" : undefined}>
-        {state.kind === "error" ? state.msg : <>Used only to plan the launch and tell you when it opens. <a href="/privacy" className="underline underline-offset-2 hover:text-text">Privacy</a></>}
+        {state.kind === "error" ? state.msg : <>Used only to plan the launch and tell you when it opens. <Link href="/privacy" className="underline underline-offset-2 hover:text-text">Privacy</Link></>}
       </p>
     </form>
   );
