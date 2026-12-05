@@ -3,6 +3,8 @@
 Premium interactive website + working prototype for shared airport rides.
 Demo corridor: Delhi Airport T3 → Cyber City, Gurugram.
 
+Needs Node 22.5 or newer (the waitlist uses the built-in `node:sqlite`).
+
 ```bash
 npm install        # also copies the MapLibre worker into public/
 npm run dev        # http://localhost:3000
