@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   applicationName: "AirPool",
   title: "AirPool — Shared rides from Delhi Airport T3",
   description: DESCRIPTION,
+  alternates: { canonical: "/" },
   formatDetection: { telephone: false }, // flight numbers and fares are not phone numbers
   openGraph: { type: "website", siteName: "AirPool", title: "AirPool — Many travellers, one ride", description: DESCRIPTION, locale: "en_IN" },
   twitter: { card: "summary_large_image", title: "AirPool — Many travellers, one ride", description: DESCRIPTION },
