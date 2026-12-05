@@ -4,7 +4,7 @@ import { Logo } from "@/components/Nav";
 
 const PRIVACY_EMAIL = process.env.NEXT_PUBLIC_PRIVACY_EMAIL ?? "";
 
-export const metadata: Metadata = { title: "Privacy · AirPool", description: "What AirPool's early-access waitlist collects and why." };
+export const metadata: Metadata = { title: "Privacy · AirPool", description: "What AirPool's early-access waitlist collects and why.", alternates: { canonical: "/privacy" } };
 
 export default function Privacy() {
   return (
