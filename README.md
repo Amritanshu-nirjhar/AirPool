@@ -1,4 +1,4 @@
-# AirPool AI
+# AirPool
 
 Premium interactive website + working prototype for shared airport rides.
 Demo corridor: Delhi Airport T3 → Cyber City, Gurugram.
