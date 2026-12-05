@@ -27,7 +27,7 @@ export const viewport: Viewport = { themeColor: "#F4F1EA" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anek.variable} ${anekDeva.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en-IN" className={`${anek.variable} ${anekDeva.variable} ${serif.variable} ${mono.variable}`}>
       <body className="min-h-screen overflow-x-clip">
         {children}
         {/* Privacy-friendly analytics (no cookies), only when configured */}
