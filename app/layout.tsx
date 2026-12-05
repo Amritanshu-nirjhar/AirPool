@@ -16,6 +16,7 @@ const DESCRIPTION = "Share your ride from Delhi Airport T3 to Gurugram with trav
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  applicationName: "AirPool",
   title: "AirPool — Shared rides from Delhi Airport T3",
   description: DESCRIPTION,
   formatDetection: { telephone: false }, // flight numbers and fares are not phone numbers
