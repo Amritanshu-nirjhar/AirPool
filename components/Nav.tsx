@@ -104,7 +104,7 @@ export default function Nav() {
             {lang === "hi" ? "EN" : "हिन्दी"}
           </button>
           <a href="#waitlist" className="btn btn-primary !min-h-10 !px-4 text-sm">Early access</a>
-          <button className="btn btn-ghost !min-h-10 !px-3 lg:hidden" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
+          <button type="button" className="btn btn-ghost !min-h-10 !px-3 lg:hidden" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
             <span className="sr-only">{open ? "Close menu" : "Menu"}</span>
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden><path d={open ? "M3 3l12 12M15 3L3 15" : "M2 5h14M2 13h14"} stroke="currentColor" strokeWidth="1.8" /></svg>
           </button>
