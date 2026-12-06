@@ -356,7 +356,7 @@ export function Waitlist() {
       <p className="label">Early access · DEL T3 → Gurugram</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
         <label className="sr-only" htmlFor="wl-email">Email</label>
-        <input id="wl-email" type="email" required autoComplete="email" spellCheck={false} autoCapitalize="none" enterKeyHint="send" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" className="field" aria-invalid={state.kind === "error"} aria-describedby="wl-msg" />
+        <input id="wl-email" type="email" required maxLength={254} autoComplete="email" spellCheck={false} autoCapitalize="none" enterKeyHint="send" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" className="field" aria-invalid={state.kind === "error"} aria-describedby="wl-msg" />
         <label className="sr-only" htmlFor="wl-area">Heading to</label>
         <select id="wl-area" value={area} onChange={(e) => setArea(e.target.value as Area)} className="field sm:w-48">
           {AREAS.map((a) => <option key={a}>{a}</option>)}
