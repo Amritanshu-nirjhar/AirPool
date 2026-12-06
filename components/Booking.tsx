@@ -368,7 +368,7 @@ export default function Booking() {
                             <input type="checkbox" checked={shareTrip} onChange={(e) => setShareTrip(e.target.checked)} className="mt-0.5 shrink-0" />
                             <span>Share my trip status with a trusted contact <span className="text-muted">(optional)</span></span>
                           </label>
-                          {shareTrip && <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Contact's name" className="field mt-3" aria-label="Trusted contact name" maxLength={40} />}
+                          {shareTrip && <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Contact's name" className="field mt-3" aria-label="Trusted contact name" maxLength={40} autoComplete="off" />}
                           <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
                             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 shrink-0" required />
                             <span>I agree to share this ride with {group.members.map((m) => m.name).join(" and ")}, to show them my first name and drop-off area, and to the cancellation terms above.</span>
