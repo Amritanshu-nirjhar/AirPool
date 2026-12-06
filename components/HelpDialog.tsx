@@ -75,7 +75,7 @@ export default function HelpDialog({ open, onClose }: { open: boolean; onClose: 
             </label>
             <label className="block text-sm">
               <span className="text-muted">Details (optional)</span>
-              <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={3} maxLength={500} className="field mt-1.5 py-3" />
+              <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={3} maxLength={500} placeholder="What happened, where and when" className="field mt-1.5 py-3" />
             </label>
             <div className="flex gap-2">
               <button type="button" onClick={() => setMode("menu")} className="btn btn-ghost flex-1">Back</button>
