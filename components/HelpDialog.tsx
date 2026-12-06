@@ -13,7 +13,7 @@ export default function HelpDialog({ open, onClose }: { open: boolean; onClose: 
 
   useEffect(() => {
     const d = ref.current!;
-    if (open && !d.open) { setMode("menu"); d.showModal(); }
+    if (open && !d.open) { setMode("menu"); setKind(""); setDetails(""); d.showModal(); }
     if (!open && d.open) d.close();
   }, [open]);
 
