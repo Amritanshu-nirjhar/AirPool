@@ -49,7 +49,7 @@ export default function HelpDialog({ open, onClose }: { open: boolean; onClose: 
           <div className="mt-5">
             <SimBadge>Demo</SimBadge>
             <p className="mt-3 text-sm leading-relaxed text-muted">Demo: no call or message is sent.</p>
-            <button onClick={() => setMode("menu")} className="btn btn-ghost mt-5 w-full">Back</button>
+            <button type="button" onClick={() => setMode("menu")} className="btn btn-ghost mt-5 w-full">Back</button>
           </div>
         )}
 
@@ -89,7 +89,7 @@ export default function HelpDialog({ open, onClose }: { open: boolean; onClose: 
           <div className="mt-5">
             <p className="text-good">Report recorded · <span className="mono">{ref_}</span></p>
             <p className="mt-2 text-sm text-muted">Simulated: in this demo the report isn&apos;t sent or stored.</p>
-            <button onClick={onClose} className="btn btn-primary mt-5 w-full">Done</button>
+            <button type="button" onClick={onClose} className="btn btn-primary mt-5 w-full">Done</button>
           </div>
         )}
       </div>
