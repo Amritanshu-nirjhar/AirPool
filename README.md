@@ -9,6 +9,7 @@ Needs Node 22.5 or newer (the waitlist uses the built-in `node:sqlite`).
 npm install        # also copies the MapLibre worker into public/
 npm run dev        # http://localhost:3000
 npm run typecheck  # TypeScript, no emit
+npm run lint       # ESLint
 npm test           # matching engine, waitlist validation and waitlist store self-checks (node, no framework)
 npm run e2e        # booking-demo end-to-end in real Chrome, desktop + phone (dev server on :3100)
 npm run build
