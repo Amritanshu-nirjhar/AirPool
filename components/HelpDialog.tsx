@@ -36,10 +36,10 @@ export default function HelpDialog({ open, onClose }: { open: boolean; onClose: 
             <a href="tel:112" className="flex min-h-14 items-center justify-between rounded-xl border border-bad/40 bg-bad/10 px-4 text-bad">
               <span className="font-medium">Emergency — call 112</span><span aria-hidden>→</span>
             </a>
-            <button onClick={() => setMode("support")} className="flex min-h-14 w-full items-center justify-between rounded-xl border border-text/10 px-4 text-left hover:bg-text/5">
+            <button type="button" onClick={() => setMode("support")} className="flex min-h-14 w-full items-center justify-between rounded-xl border border-text/10 px-4 text-left hover:bg-text/5">
               <span>Contact AirPool support</span><span aria-hidden>→</span>
             </button>
-            <button onClick={() => setMode("report")} className="flex min-h-14 w-full items-center justify-between rounded-xl border border-text/10 px-4 text-left hover:bg-text/5">
+            <button type="button" onClick={() => setMode("report")} className="flex min-h-14 w-full items-center justify-between rounded-xl border border-text/10 px-4 text-left hover:bg-text/5">
               <span>Report an incident</span><span aria-hidden>→</span>
             </button>
           </div>
