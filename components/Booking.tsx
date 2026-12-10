@@ -126,8 +126,8 @@ export default function Booking() {
               <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-flare" />AIRPOOL · ARRIVALS T3</span>
               <span className="flex items-center gap-3">
                 <span className="hidden sm:inline">STEP {STEP_OF[screen] + 1}/4</span>
-                <button onClick={() => setMapOpen(!showMap)} aria-expanded={showMap} aria-controls={showMap ? "book-map" : undefined} className="rounded border border-text/15 px-2.5 py-1 text-text hover:bg-text/5">{showMap ? "HIDE MAP" : "SHOW MAP"}</button>
-                <button onClick={() => setHelp(true)} className="rounded border border-text/15 px-2.5 py-1 text-text hover:bg-text/5">HELP</button>
+                <button type="button" onClick={() => setMapOpen(!showMap)} aria-expanded={showMap} aria-controls={showMap ? "book-map" : undefined} className="rounded border border-text/15 px-2.5 py-1 text-text hover:bg-text/5">{showMap ? "HIDE MAP" : "SHOW MAP"}</button>
+                <button type="button" onClick={() => setHelp(true)} className="rounded border border-text/15 px-2.5 py-1 text-text hover:bg-text/5">HELP</button>
               </span>
             </div>
             <div className="flex h-0.5 bg-text/5" aria-hidden>
