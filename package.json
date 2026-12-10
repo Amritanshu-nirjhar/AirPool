@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Shared airport rides from Delhi T3 to Gurugram: interactive MVP site, matching engine and waitlist.",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Amritanshu-nirjhar/AirPool.git"
+  },
   "engines": {
     "node": ">=22.5"
   },
