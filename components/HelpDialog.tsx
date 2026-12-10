@@ -80,7 +80,7 @@ export default function HelpDialog({ open, onClose }: { open: boolean; onClose: 
             </label>
             <div className="flex gap-2">
               <button type="button" onClick={() => setMode("menu")} className="btn btn-ghost flex-1">Back</button>
-              <button className="btn btn-primary flex-1">Submit report</button>
+              <button type="submit" className="btn btn-primary flex-1">Submit report</button>
             </div>
           </form>
         )}
