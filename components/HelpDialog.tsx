@@ -28,7 +28,7 @@ export default function HelpDialog({ open, onClose }: { open: boolean; onClose: 
       <div className="p-6">
         <div className="flex items-start justify-between">
           <h3 id="help-title" className="font-display text-xl">Help</h3>
-          <button onClick={onClose} className="-mr-2 -mt-1 grid h-10 w-10 place-items-center rounded-lg text-muted hover:bg-text/5 hover:text-text" aria-label="Close help">✕</button>
+          <button type="button" onClick={onClose} className="-mr-2 -mt-1 grid h-10 w-10 place-items-center rounded-lg text-muted hover:bg-text/5 hover:text-text" aria-label="Close help">✕</button>
         </div>
 
         {mode === "menu" && (
