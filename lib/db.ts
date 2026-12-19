@@ -10,6 +10,7 @@ export function getDb() {
   const dir = path.join(process.cwd(), "data");
   mkdirSync(dir, { recursive: true });
   db = new DatabaseSync(path.join(dir, "airpool.db"));
+  db.exec("PRAGMA busy_timeout = 3000"); // wait for another process's write instead of failing the signup
   db.exec("PRAGMA journal_mode = WAL");
   migrate(db);
   return db;
