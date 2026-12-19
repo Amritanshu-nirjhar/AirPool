@@ -1,5 +1,5 @@
 // Waitlist confirmation email via Resend's HTTP API (no SDK). Sends only when RESEND_API_KEY and EMAIL_FROM are set;
-// otherwise it's a logged no-op so local development works without an account.
+// otherwise it's a no-op so local development works without an account. Failures are logged without the address.
 export async function sendConfirmation(to: string, position: number, area: string): Promise<"sent" | "skipped" | "failed"> {
   const key = process.env.RESEND_API_KEY, from = process.env.EMAIL_FROM;
   if (!key || !from) return "skipped";
@@ -17,8 +17,11 @@ export async function sendConfirmation(to: string, position: number, area: strin
       body: JSON.stringify({ from, to, subject: `You're #${position} on the AirPool list`, html }),
       signal: AbortSignal.timeout(5000),
     });
-    return res.ok ? "sent" : "failed";
-  } catch {
+    if (res.ok) return "sent";
+    console.error(`Waitlist email failed: Resend returned ${res.status}`);
+    return "failed";
+  } catch (e) {
+    console.error(`Waitlist email failed: ${e instanceof Error ? e.name : "unknown error"}`);
     return "failed";
   }
 }
