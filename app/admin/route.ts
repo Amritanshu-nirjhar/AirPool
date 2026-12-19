@@ -1,18 +1,19 @@
 // GET /admin — waitlist demand view (HTTP Basic auth: any username, password = ADMIN_PASSWORD).
 // GET /admin?format=csv downloads every signup. Disabled entirely when ADMIN_PASSWORD is not set.
-import { timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { connection } from "next/server";
 import { getDb } from "@/lib/db";
 import { allRows, summary } from "@/lib/waitlist-store";
 
 const deny = () => new Response("Authentication required.", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="AirPool admin", charset="UTF-8"' } });
 
+const sha256 = (s: string) => createHash("sha256").update(s).digest();
+
 function authorised(request: Request, password: string) {
   const header = request.headers.get("authorization") ?? "";
-  if (!header.startsWith("Basic ")) return false;
-  const given = Buffer.from(Buffer.from(header.slice(6), "base64").toString("utf8").split(":").slice(1).join(":"));
-  const want = Buffer.from(password);
-  return given.length === want.length && timingSafeEqual(given, want);
+  if (!/^basic /i.test(header)) return false;
+  const given = Buffer.from(header.slice(6), "base64").toString("utf8").split(":").slice(1).join(":");
+  return timingSafeEqual(sha256(given), sha256(password)); // equal-length digests, so timing doesn't reveal the password length
 }
 
 const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
