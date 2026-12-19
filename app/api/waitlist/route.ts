@@ -6,9 +6,13 @@ import { sendConfirmation } from "@/lib/email";
 import { parseSignup } from "@/lib/waitlist";
 import { addSignup } from "@/lib/waitlist-store";
 
+const MAX_BYTES = 1024;
+const tooLarge = () => Response.json({ error: "Request too large." }, { status: 413 });
+
 export async function POST(request: Request) {
+  if (Number(request.headers.get("content-length")) > MAX_BYTES) return tooLarge(); // refuse before reading the body
   const raw = await request.text();
-  if (raw.length > 1024) return Response.json({ error: "Request too large." }, { status: 413 });
+  if (Buffer.byteLength(raw) > MAX_BYTES) return tooLarge(); // chunked requests carry no content-length
   let body: unknown;
   try {
     body = JSON.parse(raw);
