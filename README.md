@@ -47,6 +47,7 @@ Copy `.env.example` to `.env.local`. Everything is optional; unset features swit
 - `ADMIN_PASSWORD`: enables `/admin` (HTTP Basic auth, any username).
 - `RESEND_API_KEY` + `EMAIL_FROM`: waitlist confirmation emails.
 - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`: cookieless analytics (section views, waitlist signups, demo bookings).
+- `NEXT_PUBLIC_PRIVACY_EMAIL`: contact address shown on `/privacy` for data requests. Set it before launch; until then the page shows a placeholder note.
 - `NEXT_PUBLIC_SITE_URL`: canonical URL for link previews and email links.
 - `NEXT_PUBLIC_MAP_STYLE_URL`: optional MapLibre style URL (e.g. MapTiler/Mapbox-compatible style with your key). Defaults to OpenFreeMap (no key).
 - `OSRM_URL`: optional routing server for `npm run routes`.
